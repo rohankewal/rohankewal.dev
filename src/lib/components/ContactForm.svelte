@@ -24,7 +24,7 @@
 	let error = $state('');
 
 	const field =
-		'w-full rounded-field border border-line bg-surface px-3.5 py-2.5 text-[14.5px] text-ink transition-colors duration-150 placeholder:text-faint hover:border-line-strong';
+		'w-full rounded-field border border-line bg-bg px-3.5 py-2.5 text-[14.5px] text-ink transition-colors duration-150 placeholder:text-faint hover:border-line-strong focus:border-accent';
 	const labelText = 'label mb-2 block';
 
 	// A production sitekey is tied to rohankewal.dev, so it refuses to run on

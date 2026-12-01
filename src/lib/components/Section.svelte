@@ -20,7 +20,7 @@
 
 <svelte:element
 	this={element}
-	class="mx-auto max-w-[1120px] px-[clamp(20px,5vw,56px)] {className}"
+	class="mx-auto max-w-[1180px] px-[clamp(20px,5vw,56px)] {className}"
 >
 	{@render children()}
 </svelte:element>

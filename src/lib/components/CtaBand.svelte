@@ -2,13 +2,14 @@
 	import Button from '$lib/components/Button.svelte';
 	import { replyTime } from '$lib/site';
 
-	// The closing panel on most pages. A bordered surface rather than a saturated
-	// block, so it reads as the end of the page instead of competing with it.
+	// The closing panel on most pages: a centred, recessed panel with one blue
+	// action, and a prompt glyph instead of an illustration.
 	//
 	// Defaults point at the contact page, which is where all but one of these
 	// send you. The wallpapers page overrides them to send you to the store.
 	let {
 		heading,
+		accent,
 		body = replyTime,
 		href = '/contact',
 		buttonLabel = "Let's talk",
@@ -16,6 +17,7 @@
 		large = false
 	}: {
 		heading: string;
+		accent?: string;
 		body?: string;
 		href?: string;
 		buttonLabel?: string;
@@ -25,20 +27,34 @@
 </script>
 
 <div
-	class="flex flex-wrap items-center justify-between gap-x-10 gap-y-6 rounded-card border border-line bg-bg-subtle {large
-		? 'p-[clamp(28px,5vw,56px)]'
-		: 'p-[clamp(26px,4vw,44px)]'}"
+	class="relative isolate overflow-hidden rounded-[20px] border border-line bg-bg-subtle text-center {large
+		? 'px-6 py-[clamp(48px,7vw,84px)]'
+		: 'px-6 py-[clamp(40px,6vw,64px)]'}"
 >
-	<div class="max-w-[520px]">
-		<h2
-			class="font-medium tracking-display text-ink {large
-				? 'text-[clamp(26px,3.4vw,36px)]'
-				: 'text-[clamp(22px,2.8vw,28px)]'} leading-[1.15]"
-		>
-			{heading}
-		</h2>
-		<p class="mt-3 text-[15px] leading-[1.6] text-muted">{body}</p>
-	</div>
+	<!-- Faint grid behind the panel. Decorative. -->
+	<div
+		aria-hidden="true"
+		class="pointer-events-none absolute inset-0 -z-10 [background-image:linear-gradient(var(--c-border)_1px,transparent_1px),linear-gradient(90deg,var(--c-border)_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(closest-side,black,transparent)] opacity-70"
+	></div>
 
-	<Button {href} label={buttonLabel} size={large ? 'lg' : 'md'} {external} arrow />
+	<span
+		aria-hidden="true"
+		class="mx-auto flex size-11 items-center justify-center rounded-[12px] bg-term-bg font-mono text-[15px] font-bold text-[#a6e3a1] ring-1 ring-term-border"
+	>
+		&gt;_
+	</span>
+
+	<h2
+		class="display mx-auto mt-6 max-w-[640px] {large
+			? 'text-[clamp(28px,4.4vw,48px)]'
+			: 'text-[clamp(24px,3.4vw,36px)]'}"
+	>
+		{heading}
+		{#if accent}<span class="text-ctp-blue">{accent}</span>{/if}
+	</h2>
+	<p class="mx-auto mt-4 max-w-[480px] text-[15.5px] leading-[1.6] text-muted">{body}</p>
+
+	<div class="mt-8 flex justify-center">
+		<Button {href} label={buttonLabel} size="lg" {external} arrow />
+	</div>
 </div>

@@ -28,7 +28,7 @@
 <div class="flex min-h-screen flex-col overflow-x-hidden">
 	<Nav />
 
-	<main id="main" class="flex-1 pt-15">
+	<main id="main" class="flex-1 pt-20">
 		{@render children()}
 	</main>
 

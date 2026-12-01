@@ -34,12 +34,13 @@
 <Section class="animate-fade-up pt-[clamp(48px,7vh,80px)] pb-[clamp(64px,8vw,96px)]">
 	<PageHeader
 		eyebrow="FAQ"
-		title="Questions worth asking first"
+		title="Questions worth"
+		accent="asking first"
 		lead="The things people usually want to know before they email me. If yours is not here, ask it directly and I will answer honestly."
 		class="mb-12"
 	/>
 
-	<div class="max-w-[820px] border-t border-line">
+	<div class="max-w-[820px]">
 		{#each faqs as faq (faq.q)}
 			<FaqItem {faq} />
 		{/each}
@@ -55,5 +56,6 @@
 </Section>
 
 <Section class="pb-[clamp(72px,9vw,120px)]">
-	<CtaBand heading="Ready to talk about your project?" buttonLabel="Start a project" />
+	<CtaBand heading="Ready to talk about"
+		accent="your project?" buttonLabel="Start a project" />
 </Section>

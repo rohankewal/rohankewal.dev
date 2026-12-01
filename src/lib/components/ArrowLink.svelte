@@ -14,10 +14,10 @@
 	{href}
 	target={external ? '_blank' : undefined}
 	rel={external ? 'noreferrer' : undefined}
-	class="group inline-flex items-center gap-1.5 text-[14px] font-medium text-ink transition-colors duration-150 hover:text-accent {className}"
+	class="group inline-flex items-center gap-1.5 text-[14px] font-semibold text-accent transition-colors duration-150 {className}"
 >
 	<span class="link-underline">{label}</span>
-	<span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5">
+	<span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">
 		{external ? '↗' : '→'}
 	</span>
 </a>

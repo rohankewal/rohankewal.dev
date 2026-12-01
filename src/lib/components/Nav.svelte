@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { navItems } from '$lib/nav';
+	import Logo from '$lib/components/Logo.svelte';
 	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 
 	let menuOpen = $state(false);
@@ -18,54 +19,40 @@
 	}}
 />
 
-<header
-	class="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-xl backdrop-saturate-150"
->
+<header class="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-xl backdrop-saturate-150">
 	<nav
 		aria-label="Main"
-		class="mx-auto flex h-15 max-w-[1120px] items-center justify-between gap-4 px-[clamp(20px,5vw,56px)]"
+		class="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-4 px-[clamp(20px,5vw,56px)]"
 	>
-		<a
-			href="/"
-			onclick={() => (menuOpen = false)}
-			aria-label="Rohan Kewalramani — home"
-			class="group flex items-center gap-2.5"
-		>
-			<span
-				aria-hidden="true"
-				class="flex size-6.5 items-center justify-center rounded-[7px] bg-ink font-mono text-[12.5px] font-medium text-bg"
-			>
-				R
-			</span>
-			<span class="text-[14.5px] font-medium tracking-[-0.01em] text-ink">Rohan Kewalramani</span>
+		<a href="/" onclick={() => (menuOpen = false)} aria-label="Rohan Kewalramani, home" class="group">
+			<Logo />
 		</a>
 
-		<div class="flex items-center gap-1">
-			<div class="hidden items-center gap-0.5 md:flex">
-				{#each navItems as item (item.href)}
-					<a
-						href={item.href}
-						aria-current={isActive(item.href) ? 'page' : undefined}
-						class="rounded-field px-3 py-1.5 text-[14px] transition-colors duration-150 {isActive(
-							item.href
-						)
-							? 'bg-bg-subtle font-medium text-ink'
-							: 'text-muted hover:text-ink'}"
-					>
-						{item.label}
-					</a>
-				{/each}
-			</div>
+		<!-- Tabs sit in a recessed track, like a segmented control. -->
+		<div class="hidden items-center gap-0.5 rounded-[12px] border border-line bg-bg-subtle p-1 md:flex">
+			{#each navItems as item (item.href)}
+				<a
+					href={item.href}
+					aria-current={isActive(item.href) ? 'page' : undefined}
+					class="rounded-[8px] px-3 py-1.5 text-[13.5px] font-medium transition-colors duration-150 {isActive(
+						item.href
+					)
+						? 'bg-surface text-ink shadow-card'
+						: 'text-muted hover:text-ink'}"
+				>
+					{item.label}
+				</a>
+			{/each}
+		</div>
 
-			<div aria-hidden="true" class="mx-2 hidden h-5 w-px bg-line md:block"></div>
-
+		<div class="flex items-center gap-1.5">
 			<ThemeToggle />
 
 			<a
 				href="/contact"
-				class="ml-1 hidden rounded-field bg-ink px-3.5 py-2 text-[13.5px] font-medium text-bg transition-opacity duration-150 hover:opacity-85 md:block"
+				class="hidden rounded-[10px] bg-accent px-4 py-2 text-[13.5px] font-semibold text-on-accent transition-[filter,transform] duration-150 hover:-translate-y-px hover:brightness-110 md:block"
 			>
-				Get in touch
+				Hire me
 			</a>
 
 			<button
@@ -80,7 +67,7 @@
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"
-					stroke-width="1.8"
+					stroke-width="1.9"
 					stroke-linecap="round"
 					aria-hidden="true"
 				>
@@ -101,10 +88,15 @@
 					href={item.href}
 					onclick={() => (menuOpen = false)}
 					aria-current={isActive(item.href) ? 'page' : undefined}
-					class="block border-b border-line py-3 text-[15px] last:border-b-0 {isActive(item.href)
-						? 'font-medium text-ink'
+					class="flex items-center gap-3 border-b border-line py-3 text-[15px] last:border-b-0 {isActive(
+						item.href
+					)
+						? 'font-semibold text-ink'
 						: 'text-muted'}"
 				>
+					<span aria-hidden="true" class="font-mono text-[12px] text-ctp-mauve">
+						{isActive(item.href) ? '❯' : ' '}
+					</span>
 					{item.label}
 				</a>
 			{/each}
@@ -112,9 +104,9 @@
 			<a
 				href="/contact"
 				onclick={() => (menuOpen = false)}
-				class="mt-4 block rounded-field bg-ink py-2.5 text-center text-[14px] font-medium text-bg"
+				class="mt-4 block rounded-field bg-accent py-2.5 text-center text-[14px] font-semibold text-on-accent"
 			>
-				Get in touch
+				Hire me
 			</a>
 		</div>
 	{/if}

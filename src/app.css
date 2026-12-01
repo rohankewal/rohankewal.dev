@@ -27,57 +27,96 @@
      success          the availability dot, and nothing else
 --------------------------------------------------------------------------- */
 
+/* ---------------------------------------------------------------------------
+   Palette: Catppuccin. Latte for light, Mocha for dark.
+   ---------------------------------------------------------------------------
+   The neutrals map onto the site's roles (bg, surface, ink...). The accent
+   hues are exposed as `ctp-*` so icon tiles, dots and code highlighting can
+   use them. Accent hues are for icons, dots, tints and large display text.
+   Small running text stays on the neutral roles, which is what keeps it
+   above 4.5:1 in both schemes.
+--------------------------------------------------------------------------- */
+
 :root {
 	color-scheme: light;
 
-	--c-bg: #fcfcfb;
-	--c-bg-subtle: #f5f5f3;
-	--c-surface: #ffffff;
-	--c-border: #e5e4e0;
-	--c-border-strong: #cfcec9;
-	--c-ink: #15161a;
-	--c-body: #3e4046;
-	--c-muted: #6a6c74;
-	/* `faint` still has to clear 4.5:1 on both `bg` and `bg-subtle`, because it
-	   carries real text — reading times, dates, the reply-time line — not just
-	   decoration. That is what caps how light it can go. */
-	--c-faint: #70727b;
-	--c-accent: #2451d6;
-	--c-success: #157f54;
+	--c-bg: #eff1f5;
+	--c-bg-subtle: #e6e9ef;
+	--c-surface: #f6f7fa;
+	--c-border: #d5d9e2;
+	--c-border-strong: #bcc0cc;
+	--c-ink: #2e3148;
+	--c-body: #4c4f69;
+	--c-muted: #5c5f77;
+	--c-faint: #646780;
+	--c-accent: #1e66f5;
+	--c-on-accent: #ffffff;
+	--c-success: #40a02b;
 
-	/* Light mode gets a touch of elevation; dark mode uses borders instead,
-	   because shadows on a near-black page read as mud. Named `elev-` rather
-	   than `shadow-` so they cannot collide with the theme keys below. */
-	--elev-card: 0 1px 2px rgba(20, 22, 26, 0.04), 0 1px 1px rgba(20, 22, 26, 0.03);
-	--elev-card-hover: 0 4px 16px rgba(20, 22, 26, 0.07), 0 1px 2px rgba(20, 22, 26, 0.04);
+	--ctp-blue: #1e66f5;
+	--ctp-sky: #04a5e5;
+	--ctp-teal: #179299;
+	--ctp-green: #40a02b;
+	--ctp-yellow: #df8e1d;
+	--ctp-peach: #fe640b;
+	--ctp-red: #d20f39;
+	--ctp-pink: #ea76cb;
+	--ctp-mauve: #8839ef;
+	--ctp-lavender: #7287fd;
+
+	/* The code window stays dark in both schemes, like a real terminal. */
+	--term-bg: #1e1e2e;
+	--term-bar: #181825;
+	--term-border: #313244;
+	--term-text: #cdd6f4;
+	--term-dim: #7f849c;
+
+	--elev-card: 0 1px 2px rgba(46, 49, 72, 0.05), 0 4px 14px rgba(46, 49, 72, 0.05);
+	--elev-card-hover: 0 2px 4px rgba(46, 49, 72, 0.06), 0 14px 34px rgba(46, 49, 72, 0.1);
+	--elev-window: 0 30px 80px -20px rgba(46, 49, 72, 0.35), 0 8px 24px rgba(46, 49, 72, 0.1);
 }
 
 [data-theme='dark'] {
 	color-scheme: dark;
 
-	--c-bg: #0c0d10;
-	--c-bg-subtle: #121317;
-	--c-surface: #16181d;
-	--c-border: #25272f;
-	--c-border-strong: #383b45;
-	--c-ink: #f4f5f7;
-	--c-body: #c3c6ce;
-	--c-muted: #8e9199;
-	--c-faint: #797d86;
-	--c-accent: #85a2ff;
-	--c-success: #4ec08c;
+	--c-bg: #1e1e2e;
+	--c-bg-subtle: #181825;
+	--c-surface: #252536;
+	--c-border: #313244;
+	--c-border-strong: #45475a;
+	--c-ink: #e4e9fb;
+	--c-body: #cdd6f4;
+	--c-muted: #a6adc8;
+	--c-faint: #9399b2;
+	--c-accent: #89b4fa;
+	--c-on-accent: #11111b;
+	--c-success: #a6e3a1;
 
-	--elev-card: none;
-	--elev-card-hover: none;
+	--ctp-blue: #89b4fa;
+	--ctp-sky: #89dceb;
+	--ctp-teal: #94e2d5;
+	--ctp-green: #a6e3a1;
+	--ctp-yellow: #f9e2af;
+	--ctp-peach: #fab387;
+	--ctp-red: #f38ba8;
+	--ctp-pink: #f5c2e7;
+	--ctp-mauve: #cba6f7;
+	--ctp-lavender: #b4befe;
+
+	--term-bg: #11111b;
+	--term-bar: #181825;
+	--term-border: #313244;
+
+	--elev-card: 0 1px 0 rgba(255, 255, 255, 0.02) inset;
+	--elev-card-hover: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+	--elev-window: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
 }
 
-/* `inline` substitutes these straight into the utilities rather than emitting
-   another layer of custom properties — which is what lets one utility name
-   resolve to a different colour per scheme. */
 @theme inline {
 	--font-sans:
 		'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
 		Arial, sans-serif;
+	--font-display: 'Unbounded', 'Inter', ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
 	--color-bg: var(--c-bg);
@@ -90,19 +129,36 @@
 	--color-muted: var(--c-muted);
 	--color-faint: var(--c-faint);
 	--color-accent: var(--c-accent);
+	--color-on-accent: var(--c-on-accent);
 	--color-success: var(--c-success);
 
-	--radius-card: 12px;
-	--radius-field: 9px;
+	--color-ctp-blue: var(--ctp-blue);
+	--color-ctp-sky: var(--ctp-sky);
+	--color-ctp-teal: var(--ctp-teal);
+	--color-ctp-green: var(--ctp-green);
+	--color-ctp-yellow: var(--ctp-yellow);
+	--color-ctp-peach: var(--ctp-peach);
+	--color-ctp-red: var(--ctp-red);
+	--color-ctp-pink: var(--ctp-pink);
+	--color-ctp-mauve: var(--ctp-mauve);
+	--color-ctp-lavender: var(--ctp-lavender);
+
+	--color-term-bg: var(--term-bg);
+	--color-term-bar: var(--term-bar);
+	--color-term-border: var(--term-border);
+	--color-term-text: var(--term-text);
+	--color-term-dim: var(--term-dim);
+
+	--radius-card: 14px;
+	--radius-field: 10px;
 
 	--shadow-card: var(--elev-card);
 	--shadow-card-hover: var(--elev-card-hover);
+	--shadow-window: var(--elev-window);
 
-	/* Display sizes need negative tracking to stop looking airy; body text does
-	   not. Keeping them as named steps stops the two getting mixed up. */
-	--tracking-display: -0.035em;
-	--tracking-heading: -0.02em;
-	--tracking-label: 0.08em;
+	--tracking-display: -0.02em;
+	--tracking-heading: -0.015em;
+	--tracking-label: 0.14em;
 }
 
 /* ---------------------------------------------------------------------------
@@ -140,7 +196,7 @@
 
 	body {
 		margin: 0;
-		background: var(--c-bg);
+		background-color: var(--c-bg);
 		color: var(--c-body);
 		font-family: var(--font-sans);
 		/* Inter ships real weights for everything used here, so refuse the
@@ -158,7 +214,8 @@
 	h5,
 	h6 {
 		color: var(--c-ink);
-		font-weight: 500;
+		font-family: var(--font-sans);
+		font-weight: 600;
 		letter-spacing: var(--tracking-heading);
 		margin: 0;
 		text-wrap: balance;
@@ -185,7 +242,7 @@
 	}
 
 	::selection {
-		background: color-mix(in srgb, var(--c-accent) 22%, transparent);
+		background: color-mix(in srgb, var(--ctp-mauve) 28%, transparent);
 		color: var(--c-ink);
 	}
 
@@ -221,48 +278,74 @@
    Utilities
 --------------------------------------------------------------------------- */
 
-/* The small mono uppercase label above a heading, on a card's metadata row, and
-   on a form field. Defined once because it is five classes otherwise. */
 @utility label {
 	font-family: var(--font-mono);
 	font-size: 11.5px;
 	font-weight: 500;
-	letter-spacing: var(--tracking-label);
+	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	/* `muted` rather than `faint`: at 11.5px with this much tracking, the
-	   lighter tone drops under 4.5:1 against the subtle band. */
 	color: var(--c-muted);
 }
 
-/* Fills the viewport width behind a section while its contents stay in the
-   normal container — used for the alternating subtle band. */
+/* The chunky uppercase display face, for h1/h2 and big numbers. */
+@utility display {
+	font-family: var(--font-display);
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: var(--tracking-display);
+	line-height: 1.08;
+	color: var(--c-ink);
+}
+
+/* Tiny spaced-out caps that sit above a section title. */
+@utility kicker {
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--c-muted);
+}
+
 @utility band {
 	background: var(--c-bg-subtle);
 	border-top: 1px solid var(--c-border);
 	border-bottom: 1px solid var(--c-border);
 }
 
-/* A standard card: hairline, surface fill, and a hover that changes the border
-   and shadow rather than moving the card. */
+/* A soft card: hairline, faint shadow, and a small lift on hover. */
 @utility card {
 	background: var(--c-surface);
 	border: 1px solid var(--c-border);
 	border-radius: var(--radius-card);
 	box-shadow: var(--elev-card);
 	transition:
-		border-color 160ms ease,
-		box-shadow 160ms ease;
+		transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+		box-shadow 200ms ease,
+		border-color 200ms ease;
 }
 
 @utility card-interactive {
 	&:hover {
+		transform: translateY(-3px);
 		border-color: var(--c-border-strong);
 		box-shadow: var(--elev-card-hover);
 	}
 }
 
-/* An underline that grows from nothing on hover. Used on text links inside a
-   card or a grid, where a permanent underline would read as noise. */
+/* Small rounded tag. */
+@utility chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	border: 1px solid var(--c-border);
+	background: var(--c-surface);
+	border-radius: 8px;
+	padding: 4px 10px;
+	font-size: 12.5px;
+	font-weight: 500;
+	color: var(--c-body);
+}
+
 @utility link-underline {
 	position: relative;
 
@@ -272,7 +355,7 @@
 		left: 0;
 		right: 0;
 		bottom: -2px;
-		height: 1px;
+		height: 1.5px;
 		background: currentColor;
 		transform: scaleX(0);
 		transform-origin: left;
@@ -287,7 +370,7 @@
 @keyframes fadeUp {
 	from {
 		opacity: 0;
-		transform: translateY(8px);
+		transform: translateY(12px);
 	}
 	to {
 		opacity: 1;
@@ -305,10 +388,20 @@
 	}
 }
 
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
+
 .animate-fade-up {
-	animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+	animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-pulse-dot {
 	animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+.animate-blink {
+	animation: blink 1.1s steps(1) infinite;
 }

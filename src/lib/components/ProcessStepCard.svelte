@@ -1,13 +1,18 @@
 <script lang="ts">
 	import type { ProcessStep } from '$lib/data';
+	import { tile, type Tone } from '$lib/pop';
 
-	// Not a card. The four steps are a sequence, so they read better as columns
-	// under a shared rule than as four boxes.
-	let { step }: { step: ProcessStep } = $props();
+	let { step, tone = 'blue' }: { step: ProcessStep; tone?: Tone } = $props();
 </script>
 
-<div class="border-t border-line pt-5">
-	<span class="label">{step.n}</span>
-	<h3 class="mt-3 text-[15.5px] font-medium tracking-heading text-ink">{step.title}</h3>
-	<p class="mt-2 text-[14px] leading-[1.6] text-muted">{step.desc}</p>
+<div class="card h-full p-6">
+	<span
+		class="flex size-10 items-center justify-center rounded-[10px] font-mono text-[14px] font-bold {tile[
+			tone
+		]}"
+	>
+		{step.n}
+	</span>
+	<h3 class="display mt-5 text-[17px]">{step.title}</h3>
+	<p class="mt-2.5 text-[14.5px] leading-[1.6] text-muted">{step.desc}</p>
 </div>

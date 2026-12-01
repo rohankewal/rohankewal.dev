@@ -1,43 +1,65 @@
 <script lang="ts">
 	import Button from '$lib/components/Button.svelte';
+	import CodeWindow from '$lib/components/CodeWindow.svelte';
+	import Icon from '$lib/components/Icon.svelte';
 	import Section from '$lib/components/Section.svelte';
+	import { icons } from '$lib/data';
+	import { tile, type Tone } from '$lib/pop';
 	import { availability, location, replyTime } from '$lib/site';
+
+	const perks: { icon: string; tone: Tone; label: string }[] = [
+		{ icon: icons.globe, tone: 'blue', label: 'WordPress, Shopify & Squarespace' },
+		{ icon: icons.code, tone: 'mauve', label: 'Svelte & Node.js apps' },
+		{ icon: icons.sparkle, tone: 'peach', label: 'AI workflows with Claude' }
+	];
 </script>
 
-<Section class="animate-fade-up pt-[clamp(56px,9vh,96px)] pb-[clamp(60px,8vw,92px)]">
-	<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-		<span
-			class="inline-flex items-center gap-2 rounded-full border border-line bg-bg-subtle py-1.5 pr-3 pl-2.5 text-[12.5px] font-medium text-body"
-		>
-			<span
-				aria-hidden="true"
-				class="animate-pulse-dot size-[7px] rounded-full bg-success"
-			></span>
-			{availability}
-		</span>
-		<span class="text-[13px] text-faint">{location}</span>
+<Section class="relative isolate pt-[clamp(56px,10vh,104px)] pb-[clamp(56px,7vw,88px)] text-center">
+	<!-- A soft glow behind the code window. Decorative. -->
+	<div
+		aria-hidden="true"
+		class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 mx-auto h-[420px] max-w-[900px] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--ctp-mauve)_22%,transparent),transparent)] blur-2xl"
+	></div>
+
+	<div class="animate-fade-up">
+		<div class="flex flex-wrap items-center justify-center gap-2">
+			<span class="chip">
+				<span aria-hidden="true" class="animate-pulse-dot size-2 rounded-full bg-ctp-green"></span>
+				{availability}
+			</span>
+			<span class="chip">{location}</span>
+		</div>
+
+		<p class="kicker mt-8">Rohan Kewalramani · Freelance developer</p>
+
+		<h1 class="display mx-auto mt-4 max-w-[980px] text-[clamp(34px,6.4vw,76px)] leading-[1.02]">
+			I build fast sites &amp; full stack <span class="text-ctp-blue">apps</span>
+		</h1>
+
+		<p class="mx-auto mt-7 max-w-[640px] text-[clamp(16px,1.6vw,18px)] leading-[1.65] text-muted">
+			Custom sites and full stack products for founders and small teams, with the design and SEO to
+			back them up.
+		</p>
+
+		<div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+			<Button href="/contact" label="Start a project" size="lg" arrow />
+			<Button href="/projects" label="See my work" variant="secondary" size="lg" />
+		</div>
+
+		<ul class="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+			{#each perks as perk (perk.label)}
+				<li class="flex items-center gap-2 text-[13.5px] text-muted">
+					<span class="flex size-6 items-center justify-center rounded-[7px] {tile[perk.tone]}">
+						<Icon path={perk.icon} class="size-[14px]" />
+					</span>
+					{perk.label}
+				</li>
+			{/each}
+		</ul>
 	</div>
 
-	<h1
-		class="mt-7 text-[clamp(38px,6vw,58px)] leading-[1.04] font-medium tracking-display text-ink"
-	>
-		Rohan Kewalramani
-	</h1>
-
-	<p class="mt-4 max-w-[640px] text-[clamp(18px,2.1vw,21px)] leading-[1.4] text-ink">
-		Freelance web developer and full-stack engineer.
-	</p>
-
-	<p class="mt-5 max-w-[620px] text-[16.5px] leading-[1.7] text-muted">
-		I build fast, custom sites and full-stack apps for founders and small teams — WordPress,
-		Shopify and Squarespace builds, Svelte and Node products, and AI-assisted workflows with
-		Claude, plus the design and SEO to back them up.
-	</p>
-
-	<div class="mt-9 flex flex-wrap items-center gap-3">
-		<Button href="/contact" label="Get in touch" size="lg" arrow />
-		<Button href="/projects" label="View my work" variant="secondary" size="lg" />
+	<div class="animate-fade-up mx-auto mt-16 max-w-[880px] [animation-delay:120ms]">
+		<CodeWindow />
+		<p class="mt-5 text-[13px] text-faint">{replyTime}</p>
 	</div>
-
-	<p class="mt-5 text-[13px] text-faint">{replyTime}</p>
 </Section>

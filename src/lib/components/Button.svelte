@@ -24,22 +24,23 @@
 		class?: string;
 	} = $props();
 
-	// `primary` is the ink/paper inversion, so it reads as the strongest thing on
-	// the page in either scheme without needing a brand colour.
+	// Primary is the one blue thing in any group of actions; secondary is a
+	// quiet recessed button beside it.
 	const variants = {
-		primary: 'bg-ink text-bg hover:opacity-85',
-		secondary: 'border border-line-strong text-ink hover:bg-bg-subtle',
+		primary:
+			'bg-accent text-on-accent hover:-translate-y-px hover:brightness-110 shadow-[0_6px_20px_-8px_var(--c-accent)]',
+		secondary: 'border border-line-strong bg-bg-subtle text-ink hover:bg-surface hover:-translate-y-px',
 		ghost: 'text-muted hover:text-ink hover:bg-bg-subtle'
 	};
 
 	const sizes = {
 		sm: 'px-3.5 py-2 text-[13.5px]',
 		md: 'px-4.5 py-2.5 text-[14px]',
-		lg: 'px-5.5 py-3 text-[14.5px]'
+		lg: 'px-5.5 py-3 text-[15px]'
 	};
 
 	let classes = $derived(
-		`group inline-flex w-fit items-center gap-1.5 rounded-field font-medium whitespace-nowrap transition-[opacity,background-color,border-color] duration-150 ${variants[variant]} ${sizes[size]} ${className}`
+		`group inline-flex w-fit items-center gap-1.5 rounded-[10px] font-semibold whitespace-nowrap transition-[transform,filter,background-color,color] duration-150 ${variants[variant]} ${sizes[size]} ${className}`
 	);
 </script>
 
@@ -48,7 +49,7 @@
 	{#if arrow}
 		<span
 			aria-hidden="true"
-			class="transition-transform duration-200 group-hover:translate-x-0.5"
+			class="transition-transform duration-200 group-hover:translate-x-1"
 		>
 			{external ? '↗' : '→'}
 		</span>

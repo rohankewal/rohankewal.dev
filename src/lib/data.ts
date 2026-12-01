@@ -142,7 +142,7 @@ export const openSourceProjects: OpenSourceProject[] = [
 // Inner markup for a 24px line icon, rendered by Icon.svelte. Held as path data
 // rather than as components so a service or skill stays one object in one list,
 // and so there is no icon dependency to keep up to date.
-const icons = {
+export const icons = {
 	globe:
 		'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 2.6 15.3 0 18"/><path d="M12 3c-2.6 2.7-2.6 15.3 0 18"/>',
 	refresh:
@@ -162,7 +162,16 @@ const icons = {
 	sparkle:
 		'<path d="M11 3.5 12.7 8 17.2 9.7 12.7 11.4 11 15.9 9.3 11.4 4.8 9.7 9.3 8 11 3.5Z"/><path d="M18 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/>',
 	pen: '<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1.5L4.5 16 16.5 3.5Z"/><path d="M15 5.2 17.8 8"/>',
-	trend: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'
+	trend: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+	terminal:
+		'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3"/><path d="M12.5 15H17"/>',
+	folder: '<path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-10Z"/>',
+	tag: '<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.2 6.2a1.4 1.4 0 0 1-2 0l-8.8-7.8Z"/><circle cx="8" cy="8" r="1.4"/>',
+	branch:
+		'<circle cx="6" cy="5.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.7v8.6"/><path d="M18 10.2c0 4-6 3.3-11 6.4"/>',
+	palette:
+		'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.5-1.9-.4-1.2.4-2.4 1.7-2.4H17a4 4 0 0 0 4-4C21 7 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+	send: '<path d="M21 3 10 14"/><path d="M21 3l-6.5 18-4.5-7-7-4.5L21 3Z"/>'
 };
 
 export type SkillGroup = {

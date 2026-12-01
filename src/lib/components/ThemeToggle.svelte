@@ -20,7 +20,7 @@
 		viewBox="0 0 24 24"
 		fill="none"
 		stroke="currentColor"
-		stroke-width="1.7"
+		stroke-width="1.8"
 		stroke-linecap="round"
 		stroke-linejoin="round"
 		aria-hidden="true"
@@ -29,11 +29,11 @@
 	</svg>
 
 	<svg
-		class="hidden size-[17px] dark:block"
+		class="hidden size-[17px] text-ctp-yellow dark:block"
 		viewBox="0 0 24 24"
 		fill="none"
 		stroke="currentColor"
-		stroke-width="1.7"
+		stroke-width="1.8"
 		stroke-linecap="round"
 		stroke-linejoin="round"
 		aria-hidden="true"
